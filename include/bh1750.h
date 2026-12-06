@@ -27,8 +27,11 @@ void BH1750_Destroy(BH1750_Handle s);
 /** @brief Read illuminance in lux (triggers measurement in one-time modes). */
 BH1750_Status BH1750_ReadMeasurement(BH1750_Handle s, BH1750_MeasurementData *d);
 
-/** @brief Set measurement mode (starts measurement immediately in continuous modes). */
+/** @brief Set measurement mode in handle (call BH1750_PowerOn to apply in continuous modes). */
 BH1750_Status BH1750_SetMode(BH1750_Handle s, BH1750_MeasurementMode mode);
+
+/** @brief Apply handle mode to the sensor (starts continuous mode or puts one-time mode to sleep). */
+BH1750_Status BH1750_PowerOn(BH1750_Handle s);
 
 /** @brief Set Measurement Time register (31-254) and restart measurement. */
 BH1750_Status BH1750_SetMTreg(BH1750_Handle s, uint8_t mtreg);

@@ -2,7 +2,10 @@
 #define BH1750_PRIV_H_
 
 #include "bh1750_types.h"
-#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 struct BH1750_PrivateHandle {
     BH1750_MeasurementMode mode;
@@ -13,5 +16,9 @@ struct BH1750_PrivateHandle {
     uint8_t                mtreg;
     void                   *user_ctx;
 };
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* BH1750_PRIV_H_ */
